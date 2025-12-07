@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1></h1>
+<div class="card-grid">
+  {% for film in films %}
+    <div class="card">
+      <a href="{{ url_for('film.film_detail', film_id=film.id) }}">
+ <img src="{{ film.poster_url }}" alt="{{ film.title }}">
+
+        <h3>{{ film.title }}</h3>
+        <p>{{ film.genre }} · {{ film.film_type }}</p>
+        <p>⭐ {{ film.avg_rating or 0 }}/5</p>
+      </a>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

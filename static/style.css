@@ -1,0 +1,76 @@
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+
+  background-size: cover;       
+  background-position: center;   
+  background-repeat: no-repeat;  
+  background-attachment: fixed;
+}
+
+
+.navbar {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: #181818;
+  align-items: center;
+}
+
+.navbar a {
+  color: #f5f5f5;
+  text-decoration: none;
+}
+
+.navbar .spacer {
+  flex: 1;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.card {
+  background: #0a0a0a;
+  padding: 0.5rem;
+  border-radius: 8px;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.film-detail {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.film-detail img {
+  max-width: 250px;
+  border-radius: 8px;
+}
+
+.reviews, .add-review, form.filters {
+  padding: 1rem;
+}
+
+.flash-container {
+  padding: 0.5rem 1rem;
+}
+
+.flash {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 4px;
+}
+
+.flash-success { background: #225522; }
+.flash-error   { background: #552222; }
+.flash-info    { background: #f3f3f3; }

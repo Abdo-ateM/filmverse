@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="film-detail">
+ <img src="{{ film.poster_url }}" alt="{{ film.title }}">
+
+  <div>
+    <h1>{{ film.title }}</h1>
+    <p>{{ film.genre }} · {{ film.film_type }} · {{ film.release_year }}</p>
+    <p>⭐ {{ film.avg_rating or 0 }}/5</p>
+    <p class="film-description">
+        {{ film.description }}
+        </p>
+
+    <p><strong>المخرج:</strong> {{ film.director }}</p>
+    <p><strong>المؤلف</strong> {{ film.writer }}</p>
+    <p><strong>طاقم العمل:</strong> {{ film.cast }}</p>
+
+  </div>
+</article>
+
+<section class="reviews">
+  <h2>المراجعات</h2>
+  {% if reviews %}
+    {% for r in reviews %}
+      <div class="review">
+        <p><strong>{{ r.user.username }}</strong> – ⭐ {{ r.rating }}/5</p>
+        <p>{{ r.comment }}</p>
+        <small>{{ r.created_at.strftime("%Y-%m-%d") }}</small>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>لا توجد مراجعات متاحة</p>
+  {% endif %}
+</section>
+
+{% if session.get('user_id') %}
+<section class="add-review">
+  <h2>Add Your Review</h2>
+  <form method="post" action="{{ url_for('review.add_review', film_id=film.id) }}">
+    <label>Rating (1–5):</label>
+    <select name="rating">
+      {% for i in range(1, 6) %}
+        <option value="{{ i }}">{{ i }}</option>
+      {% endfor %}
+    </select>
+
+    <label>Comment:</label>
+    <textarea name="comment" rows="3"></textarea>
+
+    <button type="submit">Submit Review</button>
+  </form>
+</section>
+{% else %}
+<p> يرجى  <a href="{{ url_for('auth.login') }}"> تسجيل الدخول</a>  لاضافة مراجعة</p>
+{% endif %}
+{% endblock %}

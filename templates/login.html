@@ -1,0 +1,14 @@
+<!-- templates/login.html -->
+{% extends "base.html" %}
+{% block content %}
+<h1>تسجيل الدخول</h1>
+<form method="post">
+  <label>البريد الالكتروني:</label>
+  <input type="email" name="email" required>
+
+  <label>كلمة السر:</label>
+  <input type="password" name="password" required>
+
+  <button type="submit">تسجيل الدخول</button>
+</form>
+{% endblock %}

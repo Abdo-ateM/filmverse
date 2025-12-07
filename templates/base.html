@@ -1,0 +1,41 @@
+<!-- templates/base.html -->
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>FilmVerse</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="{{ url_for('film.home') }}">الرئيسية</a>
+    <a href="{{ url_for('film.films') }}">الأفلام</a>
+    <a href="{{ url_for('rec.recommendations') }}">الأعلى تقييما</a>
+    <a href="{{ url_for('film.about') }}">حول</a> 
+
+    <span class="spacer"></span>
+
+    {% if session.get('user_id') %}
+      <span>Signed in as {{ session.get('username') }}</span>
+      <a href="{{ url_for('auth.logout') }}">تسجيل الخروج</a>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}">تسجيل الدخول</a>
+      <a href="{{ url_for('auth.register') }}">التسجيل</a>
+    {% endif %}
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% endwith %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
