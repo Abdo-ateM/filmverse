@@ -1,0 +1,16 @@
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Flask instance & DB
+instance/
+*.db
+*.sqlite3
+
+# Virtual environment
+venv/
+.env
+
+# OS files
+.DS_Store
