@@ -74,3 +74,38 @@ body {
 .flash-success { background: #225522; }
 .flash-error   { background: #552222; }
 .flash-info    { background: #f3f3f3; }
+
+
+.form-inline {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #222;
+  color: #fff;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.btn.secondary {
+  background: #555;
+}
+
+.btn.danger {
+  background: #b00020;
+}
+
+.note {
+  background: #f7f7f7;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-top: 14px;
+}

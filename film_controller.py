@@ -26,9 +26,9 @@ def films():
         film_type=film_type if film_type else None,
     )
 
-    # For filters (static for now; can be dynamic from DB)
-    genres = ["Crime", "Drama", "Sci-Fi", "Comedy", "Action"]
-    types = ["Movie", "Series"]
+    # For filters (dynamic from DB)
+    genres = [g[0] for g in Film.query.with_entities(Film.genre).distinct().order_by(Film.genre.asc()).all()]
+    types = [t[0] for t in Film.query.with_entities(Film.film_type).distinct().order_by(Film.film_type.asc()).all()]
 
     return render_template(
         "films.html",

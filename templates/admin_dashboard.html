@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>لوحة الإدارة</h1>
+<p>عدد الأفلام في النظام: <strong>{{ films_count }}</strong></p>
+<p><a class="btn" href="{{ url_for('admin.films') }}">إدارة الأفلام</a></p>
+
+{% endblock %}

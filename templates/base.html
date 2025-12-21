@@ -10,7 +10,10 @@
   <nav class="navbar">
     <a href="{{ url_for('film.home') }}">الرئيسية</a>
     <a href="{{ url_for('film.films') }}">الأفلام</a>
-    <a href="{{ url_for('rec.recommendations') }}">الأعلى تقييما</a>
+    <a href="{{ url_for('rec.recommendations') }}">التوصيات</a>
+    {% if session.get('is_admin') %}
+    <a href="{{ url_for('admin.dashboard') }}">لوحة الإدارة</a>
+    {% endif %}
     <a href="{{ url_for('film.about') }}">حول</a> 
 
     <span class="spacer"></span>
