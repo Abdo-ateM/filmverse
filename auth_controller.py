@@ -41,6 +41,7 @@ def login():
         if user and user.check_password(password):
             session["user_id"] = user.id
             session["username"] = user.username
+            session["is_admin"] = bool(getattr(user, "is_admin", False))
             flash(f"Welcome, {user.username}!", "success")
             return redirect(url_for("film.home"))
         else:

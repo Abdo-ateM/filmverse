@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>إدارة الأفلام</h1>
+
+<h2>إضافة فيلم</h2>
+<form class="form" method="POST" action="{{ url_for('admin.add_film') }}">
+  <label>العنوان</label>
+  <input name="title" required>
+
+  <label>النوع (Genre)</label>
+  <input name="genre" required>
+
+  <label>النوع (Movie / Series)</label>
+  <select name="film_type" required>
+    <option value="Movie">Movie</option>
+    <option value="Series">Series</option>
+  </select>
+
+  <label>سنة الإصدار</label>
+  <input name="release_year" placeholder="مثال: 2014">
+
+  <label>صورة/بوستر (URL)</label>
+  <input name="poster_url" placeholder="https://...">
+
+  <label>الوصف</label>
+  <textarea name="description" rows="3"></textarea>
+
+  <label>المخرج</label>
+  <input name="director">
+
+  <label>الكاتب</label>
+  <input name="writer">
+
+  <label>أبطال العمل</label>
+  <textarea name="cast" rows="2"></textarea>
+
+  <button class="btn" type="submit">إضافة</button>
+</form>
+
+<hr>
+
+<h2>قائمة الأفلام</h2>
+<div class="card-grid">
+  {% for film in films %}
+    <div class="card">
+      <a href="{{ url_for('film.film_detail', film_id=film.id) }}">
+        <img src="{{ film.poster_url }}" alt="{{ film.title }}">
+        <h3>{{ film.title }}</h3>
+        <p>{{ film.genre }} · {{ film.film_type }}</p>
+        <p>⭐ {{ film.avg_rating or 0 }}/5</p>
+      </a>
+
+      <form method="POST" action="{{ url_for('admin.delete_film', film_id=film.id) }}" onsubmit="return confirm('Delete this film?');">
+        <button class="btn danger" type="submit">حذف</button>
+      </form>
+    </div>
+  {% else %}
+    <p>لا يوجد أفلام بعد.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -12,6 +12,7 @@ class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
+    is_admin = db.Column(db.Boolean, default=False)
     password_hash = db.Column(db.String(200), nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
@@ -93,6 +94,13 @@ class Review(db.Model):
 def init_db(app):
     with app.app_context():
         db.create_all()
+
+        # Seed an admin user (for basic content management in Phase 5)
+        if User.query.filter_by(email="admin@filmverse.com").first() is None:
+            admin = User(username="admin", email="admin@filmverse.com", is_admin=True)
+            admin.set_password("admin123")
+            db.session.add(admin)
+            db.session.commit()
 
         if Film.query.count() == 0:
             sample_films = [
